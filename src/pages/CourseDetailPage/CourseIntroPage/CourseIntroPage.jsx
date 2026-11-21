@@ -1,8 +1,8 @@
-import React, { useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { useParams } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { getAllCourses } from "../../../redux/course/selectors";
-
+import { trackViewItem } from "../../../utils/analytics";
 import IntroContent from "./IntroContent";
 import styles from "./CourseIntroPage.module.scss";
 
@@ -20,6 +20,11 @@ const CourseIntroPage = () => {
       });
     }
   }, [courseId, containerRef]);
+
+  //send event "view_item" to GA4
+  useEffect(() => {
+    if (course) trackViewItem(course);
+  }, [course?.id]);
 
   return (
     <div className={styles.introContainer} ref={containerRef}>

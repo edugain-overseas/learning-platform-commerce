@@ -1,4 +1,3 @@
-import React from "react";
 import { Link } from "react-router-dom";
 import { ReactComponent as Arrow } from "../../images/icons/arrow-left.svg";
 import { ReactComponent as Like } from "../../images/icons/like.svg";

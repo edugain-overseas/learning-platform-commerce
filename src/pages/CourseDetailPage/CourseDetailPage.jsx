@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import { Outlet, useLocation, useParams } from "react-router-dom";
 import { ListModeProvider } from "../../context/ListModeContext";
 import { useSelector } from "react-redux";
