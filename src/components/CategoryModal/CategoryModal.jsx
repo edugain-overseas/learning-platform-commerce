@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { useDispatch, useSelector } from "react-redux";
 import { getIsLoading } from "../../redux/category/selectors";
@@ -13,18 +13,23 @@ import Textarea from "../shared/Textarea/Textarea";
 import Spinner from "../Spinner/Spinner";
 import CategoryIconPicker from "./CategoryIconPicker";
 import styles from "./CategoryModal.module.scss";
+import CategoryColorPicker from "./CategoryColorPicker";
+import CategoryIcon from "../CategoriesList/CategoriesItem/CategoryIcon";
 
 const CategoryModal = ({
   isOpenModal,
   setIsOpenModal,
   categoryDefaultData,
 }) => {
+  const [messageApi, contextHolder] = useNotificationMessage();
+  const [selectedBrandIcon, setSelectedBrandIcon] = useState(
+    () => categoryDefaultData?.brand_icon,
+  );
+  const [selectedBrandColor, setSelectedBrandColor] = useState(
+    () => categoryDefaultData?.brand_color,
+  );
   const isLoading = useSelector(getIsLoading);
   const dispatch = useDispatch();
-  const [messageApi, contextHolder] = useNotificationMessage();
-  const [selectedIconId, setSelectedIconId] = useState(
-    categoryDefaultData?.icons?.find((icon) => icon.is_main)?.id
-  );
 
   const {
     register,
@@ -52,9 +57,16 @@ const CategoryModal = ({
     };
     console.log(data);
 
-    if (!selectedIconId) {
+    if (!selectedBrandIcon) {
       messageApi.error({
-        content: `Please choose category icon`,
+        content: `Please choose category brand icon`,
+      });
+      return;
+    }
+
+    if (!selectedBrandColor) {
+      messageApi.error({
+        content: `Please choose category brand color`,
       });
       return;
     }
@@ -63,9 +75,17 @@ const CategoryModal = ({
       categoryDefaultData
         ? updateCategoryThunk({
             categoryId: categoryDefaultData.id,
-            updatedCategoryData: { ...data, icon_id: selectedIconId },
+            updatedCategoryData: {
+              ...data,
+              brand_icon: selectedBrandIcon,
+              brand_color: selectedBrandColor,
+            },
           })
-        : createCategoryThunk({ ...data, icon_id: selectedIconId })
+        : createCategoryThunk({
+            ...data,
+            brand_icon: selectedBrandIcon,
+            brand_color: selectedBrandColor,
+          }),
     )
       .unwrap()
       .then(handleSuccessRequest);
@@ -79,7 +99,12 @@ const CategoryModal = ({
   return (
     <>
       {contextHolder}
-      <Modal isOpen={isOpenModal} closeModal={() => setIsOpenModal(false)}>
+      <Modal
+        isOpen={isOpenModal}
+        closeModal={() => setIsOpenModal(false)}
+        height="70%"
+        width="600rem"
+      >
         <div className={styles.modalHeader}>
           <span>New category</span>
         </div>
@@ -91,7 +116,9 @@ const CategoryModal = ({
               {...register("title", { required: true })}
               fontSize={20}
             />
-            {errors.title && <span>This field is required</span>}
+            {errors.title && (
+              <span className={styles.error}>This field is required</span>
+            )}
             <div className={styles.richInputWrapper}>
               <Controller
                 name="certificate_info"
@@ -102,10 +129,13 @@ const CategoryModal = ({
                     name="certificate_info"
                     placeholder="Certificate info"
                     toolbarType="normal"
+                    className={styles.richInput}
                   />
                 )}
               ></Controller>
-              {errors.certificate_info && <span>This field is required</span>}
+              {errors.certificate_info && (
+                <span className={styles.error}>This field is required</span>
+              )}
             </div>
             <Textarea
               minRows={5}
@@ -114,13 +144,29 @@ const CategoryModal = ({
               {...register("description", { required: true })}
               fontSize={16}
             />
-            {errors.description && <span>This field is required</span>}
+            {errors.description && (
+              <span className={styles.error}>This field is required</span>
+            )}
 
+            {selectedBrandIcon && selectedBrandColor && (
+              <div className={styles.categoryBrandIcon}>
+                <h5>Brand icon</h5>
+                <CategoryIcon
+                  icon={selectedBrandIcon}
+                  color={selectedBrandColor}
+                  size="60rem"
+                />
+              </div>
+            )}
             <CategoryIconPicker
-              selectedId={selectedIconId}
-              setSelectedId={setSelectedIconId}
+              selectedIcon={selectedBrandIcon}
+              setSelectedIcon={setSelectedBrandIcon}
             />
-            <button type="submit">
+            <CategoryColorPicker
+              selectedColor={selectedBrandColor}
+              setSelectedColor={setSelectedBrandColor}
+            />
+            <button type="submit" className={styles.submitBtn}>
               <span>{categoryDefaultData ? "Update" : "Create"}</span>
               {isLoading && <Spinner />}
             </button>

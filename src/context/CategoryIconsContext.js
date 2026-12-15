@@ -9,23 +9,35 @@ export const useCategoryIcons = () => useContext(CategoryIconsContext);
 
 export const CategoryIconsProvider = ({ children }) => {
   const [icons, setIcons] = useState([]);
+  const [colors, setColors] = useState([]);
   const isModer = useSelector(getUserType) === "moder";
 
   useEffect(() => {
     const fetchIcons = async () => {
       try {
-        const response = await instance.get("/category-icons/");
+        const response = await instance.get("/category/get-brand-icon");
         setIcons(response.data);
       } catch (error) {
         console.log(error);
       }
     };
+    const fetchColors = async () => {
+      try {
+        const response = await instance.get("/category/get-brand-color");
+        setColors(response.data);
+      } catch (error) {
+        console.log(error);
+      }
+    };
 
-    isModer && fetchIcons();
+    if (isModer) {
+      fetchIcons();
+      fetchColors();
+    }
   }, [isModer]);
 
   return (
-    <CategoryIconsContext.Provider value={{ icons }}>
+    <CategoryIconsContext.Provider value={{ icons, colors }}>
       {children}
     </CategoryIconsContext.Provider>
   );

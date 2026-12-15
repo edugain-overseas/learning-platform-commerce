@@ -24,6 +24,7 @@ const CourseIntroPage = () => {
   //send event "view_item" to GA4
   useEffect(() => {
     if (course) trackViewItem(course);
+    // eslint-disable-next-line
   }, [course?.id]);
 
   return (

@@ -6,7 +6,7 @@
   z-index: 999;
   inset: 0;
   height: 100%;
-  background-color: rgba($color: #fcfcfc, $alpha: 0.65);
+  background-color: rgba($color: #fcfcfc, $alpha: 0.85);
   backdrop-filter: blur(10rem);
   overflow: hidden;
   transition: all var(--transition-time-min) ease;
@@ -30,9 +30,8 @@
   border-radius: 5rem;
   transform: scale(0.65);
   position: relative;
-  background-color: rgba($color: #fcfcfc, $alpha: 0.65);
+  background-color: rgba($color: #fcfcfc, $alpha: 0.85);
   box-shadow: var(--drop-shadow-button-main-hover);
-  backdrop-filter: blur(32rem);
 
   transition: transform var(--transition-time-min) ease;
 }

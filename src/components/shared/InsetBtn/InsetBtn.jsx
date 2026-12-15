@@ -7,6 +7,7 @@ const InsetBtn = ({
   height = "24rem",
   onClick = () => {},
   disabled = false,
+  type = "button",
 }) => {
   return (
     <button
@@ -14,6 +15,7 @@ const InsetBtn = ({
       className={styles.insetBtn}
       onClick={onClick}
       disabled={disabled}
+      type={type}
     >
       <div>{icon}</div>
     </button>

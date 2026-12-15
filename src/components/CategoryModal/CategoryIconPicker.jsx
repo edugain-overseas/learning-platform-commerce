@@ -1,8 +1,9 @@
 import { useCategoryIcons } from "../../context/CategoryIconsContext";
 import { serverName } from "../../http/server";
+import Accordion from "../shared/Accordion/Accordion";
 import styles from "./CategoryModal.module.scss";
 
-const CategoryIconPicker = ({ selectedId, setSelectedId }) => {
+const CategoryIconPicker = ({ selectedIcon, setSelectedIcon }) => {
   const { icons } = useCategoryIcons();
 
   if (icons.length === 0) {
@@ -11,24 +12,32 @@ const CategoryIconPicker = ({ selectedId, setSelectedId }) => {
 
   return (
     <div className={styles.categoryIconPickerContainer}>
-      <h4>Choose category icon</h4>
-      <ul>
-        {icons.map((icon) => (
-          <li key={icon.id}>
-            <div
-              className={`${styles.iconContainer} ${
-                selectedId === icon.id ? styles.selected : ""
-              }`}
-              onClick={() => setSelectedId(icon.id)}
-            >
-              <div
-                className={styles.icon}
-                style={{ backgroundImage: `url(${serverName}/${icon.path})` }}
-              />
-            </div>
-          </li>
-        ))}
-      </ul>
+      <Accordion
+        header={<h4>Choose brand icon</h4>}
+        headerClassName={styles.pickerHeader}
+        contentClassName={styles.pickerContent}
+        content={
+          <ul>
+            {icons.map((icon) => (
+              <li key={icon}>
+                <div
+                  className={`${styles.iconContainer} ${
+                    selectedIcon === icon ? styles.selected : ""
+                  }`}
+                  onClick={() => setSelectedIcon(icon)}
+                >
+                  <div
+                    className={styles.icon}
+                    style={{
+                      backgroundImage: `url(${serverName}${icon})`,
+                    }}
+                  />
+                </div>
+              </li>
+            ))}
+          </ul>
+        }
+      />
     </div>
   );
 };

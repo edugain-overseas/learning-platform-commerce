@@ -13,7 +13,7 @@ const RichInput = ({
   const { field } = useController({
     name,
     control,
-  });
+  });  
 
   return (
     <RichTextEditor
