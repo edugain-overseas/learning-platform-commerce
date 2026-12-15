@@ -78,13 +78,15 @@
 
 .textWrapper {
   padding: 8rem;
-  padding-top: 0;
 }
 
 .titleWrapper {
-  height: 50rem;
+  height: 56rem;
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6rem;
+  margin-bottom: 6rem;
 }
 
 .courseName {
@@ -94,8 +96,10 @@
   white-space: normal;
   overflow: hidden;
   position: relative;
+
+  font-size: 15rem;
+  font-style: normal;
   font-weight: 700;
-  margin-right: 6rem;
 
   &::before {
     content: "";
@@ -108,36 +112,28 @@
     background-color: var(--content-nav-hover);
     transition: width var(--transition-time-min) ease var(--transition-time-min);
   }
+}
 
-  // &::after {
-  //   content: "";
-  //   display: block;
-  //   width: 0;
-  //   position: absolute;
-  //   bottom: -2rem;
-  //   height: 1rem;
-  //   border-radius: 0.5rem;
-  //   background-color: var(--content-nav-hover);
-  //   transition: width var(--transition-time-min) ease;
-  // }
+.categoryInfo {
+  display: flex;
+  align-items: center;
+  gap: 8rem;
 
-  // &:hover {
-  //   &::before {
-  //     width: 50%;
-  //     transition: width var(--transition-time-min) ease;
-  //   }
+  div {
+    width: 8rem;
+    height: 8rem;
+    border-radius: 2rem;
+    background-color: var(--brand-light);
+    border: 1.4rem solid var(--brand-lightest);
+  }
 
-  //   &::after {
-  //     width: 15rem;
-  //     transition: width var(--transition-time-min) ease
-  //       var(--transition-time-min);
-  //   }
-
-  //   .openBtn {
-  //     transform: translate(120%, -50%);
-  //     opacity: 1;
-  //   }
-  // }
+  h5 {
+    color: var(--content-datail-secondary);
+    font-size: 9rem;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 10rem;
+  }
 }
 
 .openBtn {
@@ -222,5 +218,27 @@ button.cardBtn {
   svg {
     width: 14rem;
     height: 14rem;
+  }
+}
+
+.discountBadge {
+  position: absolute;
+  top: 14rem;
+  right: 13rem;
+  width: 37rem;
+  height: 17rem;
+  border-radius: 10rem;
+  border: 1rem solid var(--brand-light);
+  background-color: var(--brand-lightest);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  span {
+    font-size: 9rem;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 7rem;
+    color: var(--brand-color);
   }
 }

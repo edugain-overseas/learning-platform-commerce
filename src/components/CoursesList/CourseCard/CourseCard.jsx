@@ -11,6 +11,8 @@ import ImageWithSkeleton from "../../shared/Skeletons/ImageWithSkeleton";
 import WrapperWithDynamicBgImage from "../../shared/Skeletons/WrapperWithDynamicBgImage";
 import BuyCourseBtn from "../../shared/BuyCourseBtn/BuyCourseBtn";
 import styles from "./CourseCard.module.scss";
+import { getAllCategories } from "../../../redux/category/selectors";
+import { getBrandTints } from "../../../utils/getBrandTints";
 
 const Progress = ({ progress }) => {
   return (
@@ -42,15 +44,25 @@ const CourseCard = ({
     is_published: isPublished,
     grade,
     bought,
-  } = course;  
+    category_id: categoryId,
+  } = course;
+
+  const category = useSelector(getAllCategories).find(
+    (cat) => cat.id === categoryId,
+  );
 
   const courseLink = `/course/${id}/` + (bought ? "tasks" : "intro");
+  const CSSCategoryTints = getBrandTints(category.brand_color || "#29ca6a");
+
+  const isDiscount = !!oldPrice && !!price;
+  const discountPercent = Math.round(((oldPrice - price) / oldPrice) * 100);
 
   return (
     <div
       className={`${styles.courseCard} ${containerClassname} ${
         disabled ? styles.disabled : ""
       } ${!isPublished ? styles.disabled : ""}`}
+      style={{ ...CSSCategoryTints }}
     >
       <Link className={styles.courseLink} to={courseLink}>
         <WrapperWithDynamicBgImage
@@ -67,6 +79,10 @@ const CourseCard = ({
         <div className={styles.textWrapper}>
           <div className={styles.titleWrapper}>
             <span className={styles.courseName}>{courseName}</span>
+            <div className={styles.categoryInfo}>
+              <div />
+              <h5>{category.title}</h5>
+            </div>
           </div>
           <div className={styles.courseInfo}>
             {isModer ?? (
@@ -110,6 +126,11 @@ const CourseCard = ({
             </div>
           </div>
         </div>
+        {isDiscount && (
+          <div className={styles.discountBadge}>
+            <span>-{discountPercent}%</span>
+          </div>
+        )}
       </Link>
     </div>
   );

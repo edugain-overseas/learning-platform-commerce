@@ -62,7 +62,7 @@
   }
 
   .primaryText {
-    // font-family: Roboto;
+    font-family: Roboto;
     font-size: 79rem;
     font-weight: 700;
     line-height: 1.14; /* 108.375% */
@@ -70,7 +70,7 @@
 
   .secondaryText {
     max-width: 497rem;
-    // font-family: Roboto;
+    font-family: Roboto;
     font-size: 63rem;
     font-weight: 700;
     line-height: 1.06; /* 108.375% */
@@ -255,19 +255,11 @@
   padding: 1rem;
   border-radius: 5rem;
   background: #f5f5f5;
-  background: linear-gradient(
-    135deg,
-    rgba(245, 245, 245, 1) 0%,
-    rgba(231, 231, 231, 1) 100%
-  );
+  background: linear-gradient(165deg, #f5f5f5 0%, #e7e7e7 100%);
   transition: all var(--transition-time-min) ease;
 
   &:hover {
     box-shadow: 0px 2px 32px 0px #00000014;
-
-    .categoryTitle::after {
-      width: 50%;
-    }
   }
 }
 
@@ -275,11 +267,10 @@
   width: 100%;
   height: 100%;
   border-radius: 5rem;
-  padding: 11rem 12rem 11rem 10rem;
+  padding: 12rem 18rem 12rem 12rem;
   display: flex;
   align-items: center;
-  gap: 16rem;
-  position: relative;
+  gap: 12rem;
 
   transition: all var(--transition-time-min) ease;
   overflow: hidden;
@@ -287,24 +278,9 @@
 
   background-color: var(--bg-default);
 
-  &::after {
-    content: "";
-    position: absolute;
-    width: 79rem;
-    height: 79rem;
-    bottom: 16rem;
-    right: 10.4rem;
-    background-image: var(--bg, url("../../images/icons/bm.svg"));
-    background-size: 58rem auto;
-    background-repeat: no-repeat;
-    background-position: center;
-    z-index: 0;
-    opacity: 0.03;
-  }
-
   .categoryIcon {
-    width: 52rem;
-    height: 52rem;
+    width: 60rem;
+    height: 60rem;
     flex-shrink: 0;
     background-size: contain;
     background-position: center;
@@ -316,53 +292,81 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 8rem;
-
-    &::before {
-      content: "";
-      position: absolute;
-      width: 1rem;
-      height: 62rem;
-      left: 66rem;
-      top: 50%;
-      transform: translateY(-50%);
-      background-color: var(--content-main);
-    }
+    gap: 4rem;
   }
 
   .categoryTitle {
-    font-size: 16rem;
-    font-weight: 700;
-    position: relative;
+    max-height: 46rem;
+    display: flex;
+    align-items: center;
 
-    &::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: -3rem;
-      width: 0;
-      height: 1rem;
-      background-color: var(--content-nav-hover);
-      transition: width var(--transition-time-min) ease;
+    span {
+      font-size: 16rem;
+      font-weight: 600;
+      line-height: 23rem;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      white-space: normal;
+      overflow: hidden;
     }
   }
 
   .certificateInfo {
+    font-size: 9rem;
+    font-weight: 600;
+    line-height: 10rem;
     color: var(--content-datail-secondary);
-    font-size: 8rem;
-    font-weight: 400;
   }
 }
 
 // COURSES
-
 .courseCardContainer {
   width: 304rem;
   margin-bottom: 0;
 }
 
-// STATS
+// CERTIFICATES
+.certificates {
+  margin-bottom: 80rem;
 
+  h3 {
+    color: var(--content-main);
+    font-size: 32rem;
+    font-weight: 600;
+    margin-bottom: 16rem;
+    text-align: center;
+  }
+
+  p {
+    color: var(--content-main);
+    text-align: center;
+    font-size: 14rem;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 18rem;
+    width: 600rem;
+    margin-inline: auto;
+    margin-bottom: 16rem;
+
+    b {
+      font-weight: 700;
+      margin-bottom: 16rem;
+    }
+  }
+
+  .images {
+    padding-inline: 60rem;
+    display: flex;
+    gap: 76rem;
+
+    div {
+      flex: 1;
+    }
+  }
+}
+
+// STATS
 .stats {
   margin-bottom: 96rem;
 }

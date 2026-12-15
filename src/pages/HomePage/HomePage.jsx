@@ -6,6 +6,7 @@ import HomeStats from "./HomeStats";
 import HomeOfferInfo from "./HomeOfferInfo";
 import HomeFooter from "./HomeFooter";
 import styles from "./HomePage.module.scss";
+import HomeCertificate from "./HomeCertificate";
 
 const HomePage = () => {
   const [showArrowOnHero, setShowScrollOnHero] = useState(true);
@@ -21,6 +22,7 @@ const HomePage = () => {
       <HomeHero showArrow={showArrowOnHero} />
       <HomeCategories />
       <HomeCourses />
+      <HomeCertificate />
       <HomeStats />
       <HomeOfferInfo />
       <HomeFooter />

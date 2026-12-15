@@ -1,12 +1,13 @@
-import React from "react";
+import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { getAllCategories } from "../../redux/category/selectors";
+import { getAllCourses } from "../../redux/course/selectors";
 import { serverName } from "../../http/server";
-import { ReactComponent as CategoryIcon } from "../../images/icons/bm.svg";
 import HomeSlider from "./shared/HomeSlider";
 import SliderSectionHeader from "./shared/SliderSectionHeader";
 import styles from "./HomePage.module.scss";
+import CategoryIcon from "../../components/CategoriesList/CategoriesItem/CategoryIcon";
 
 export const renderCategoryItem = (category) => {
   const categoryMainIconPath = category.icons.find(
@@ -22,24 +23,18 @@ export const renderCategoryItem = (category) => {
           className={styles.categoryCard}
           style={{ "--bg": categoryMainIconPath && `url(${iconURL})` }}
         >
-          {categoryMainIconPath ? (
-            <div
-              className={styles.categoryIcon}
-              style={{
-                backgroundImage: `url(${iconURL})`,
-                height: "52rem",
-                backgroundSize: "contain",
-              }}
-            ></div>
-          ) : (
-            <CategoryIcon className={styles.categoryIcon} />
-          )}
+          <div className={styles.categoryIcon}>
+            <CategoryIcon color="#29ca6a"/>
+          </div>
+
           <div className={styles.categoryInfo}>
-            <h4 className={styles.categoryTitle}>{category.title}</h4>
-            <p
-              className={styles.certificateInfo}
-              dangerouslySetInnerHTML={{ __html: category.certificate_info }}
-            ></p>
+            <h4 className={styles.categoryTitle}>
+              <span>{category.title}</span>
+            </h4>
+            <p className={styles.certificateInfo}>
+              {category.coursesCount}{" "}
+              {category.coursesCount > 1 ? "Courses" : "Course"}
+            </p>
           </div>
         </div>
       </div>
@@ -49,10 +44,26 @@ export const renderCategoryItem = (category) => {
 
 const HomeCategories = () => {
   const categories = useSelector(getAllCategories);
+  const courses = useSelector(getAllCourses);
+
+  const categoriesData = useMemo(() => {
+    const courseCountByCategoryIdMap = new Map();
+    courses.forEach(({ category_id }) =>
+      courseCountByCategoryIdMap.set(
+        category_id,
+        (courseCountByCategoryIdMap.get(category_id) ?? 0) + 1,
+      ),
+    );
+    return categories.map((cat) => ({
+      ...cat,
+      coursesCount: courseCountByCategoryIdMap.get(cat.id),
+    }));
+  }, [courses, categories]);
+
   return (
     <section className={styles.categories}>
       <div className={styles.sectionContainer}>
-        <HomeSlider renderItem={renderCategoryItem} items={categories}>
+        <HomeSlider renderItem={renderCategoryItem} items={categoriesData}>
           <SliderSectionHeader
             title="Categories of Courses"
             link="courses/all"
