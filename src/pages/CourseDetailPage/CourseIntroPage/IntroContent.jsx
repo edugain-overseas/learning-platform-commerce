@@ -97,8 +97,6 @@ const IntroContent = ({ course = {}, courses = [] }) => {
     ].slice(0, 4);
   }, [courses, id, courseCategoryId, userCourses]);
 
-  console.log(isUserCourse, isModer);
-
   return (
     <div className={`ql-editor ${styles.ql}`} style={{ padding: 0 }}>
       <section className={styles.mainInfoWrapper}>

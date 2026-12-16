@@ -5,7 +5,7 @@ import styles from "./CategoryModal.module.scss";
 const CategoryColorPicker = ({ selectedColor, setSelectedColor }) => {
   const { colors } = useCategoryIcons();
 
-  if (colors.length === 0) {
+  if (!colors || colors?.length === 0) {
     return null;
   }
 

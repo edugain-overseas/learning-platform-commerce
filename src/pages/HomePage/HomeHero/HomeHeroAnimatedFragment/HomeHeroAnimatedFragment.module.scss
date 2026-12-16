@@ -26,14 +26,6 @@
       slideIn calc(var(--animation-duration) - var(--animation-delay)) ease-in
         forwards;
   }
-
-  .mediaObjectShadow {
-    // animation: fadeIn var(--animation-duration) ease-in forwards,
-    //   slideIn calc(var(--animation-duration) - var(--animation-delay)) ease-in
-    //     forwards;
-    animation: slideIn calc(var(--animation-duration) - var(--animation-delay))
-      ease-in forwards;
-  }
 }
 
 // outer
@@ -75,49 +67,49 @@
   top: 56rem;
   left: 10.77rem;
   width: 90.5rem;
-  font-size: 45.2rem;
+  font-size: 48rem;
 }
 
 .clockWrapper {
   top: 0rem;
   right: 129.25rem;
   width: 43.1rem;
-  font-size: 22.8rem;
+  font-size: 22rem;
 }
 
 .itWrapper {
   top: 108.78rem;
   right: -37.7rem;
   width: 101.2rem;
-  font-size: 62.5rem;
+  font-size: 56rem;
 }
 
 .lawWrapper {
   bottom: 57.1rem;
   right: 11.85rem;
   width: 84rem;
-  font-size: 45.2rem;
+  font-size: 48rem;
 }
 
 .gradeWrapper {
   bottom: -20.5rem;
   right: 187.4rem;
   width: 51.7rem;
-  font-size: 16.6rem;
+  font-size: 28rem;
 }
 
 .socialWrapper {
   bottom: 4.3rem;
   left: 60.3rem;
   width: 94.8rem;
-  font-size: 50.2rem;
+  font-size: 48rem;
 }
 
 .notificationWrapper {
   bottom: 155.1rem;
   left: -15.1rem;
   width: 54rem;
-  font-size: 25.9rem;
+  font-size: 29rem;
 }
 
 // inner
@@ -148,14 +140,14 @@
   top: 129.25rem;
   left: -10.77rem;
   width: 36.62rem;
-  font-size: 18.9rem;
+  font-size: 22rem;
 }
 
 .engineeringWrapper {
   bottom: 136.8rem;
   right: -11.85rem;
   width: 38.77rem;
-  font-size: 19.4rem;
+  font-size: 22rem;
 }
 
 .innerCircle {
@@ -184,22 +176,6 @@
 .mediaObject {
   position: absolute;
   inset: 0;
-  text-align: center;
-
-  img {
-    width: auto;
-    height: 100%;
-  }
-}
-
-.mediaObjectShadow {
-  position: absolute;
-  inset: 0;
-  filter: blur(2rem);
-  z-index: -1;
-  // opacity: 0.9;
-  opacity: 0;
-
   text-align: center;
 
   img {

@@ -1,29 +1,6 @@
-<svg width="12" height="13" viewBox="0 0 12 13" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <g clip-path="url(#clip0_1735_737)">
-        <g clip-path="url(#clip1_1735_737)">
-            <path
-                d="M5.94919 11.041C8.41073 11.041 10.4062 9.04549 10.4062 6.58396C10.4062 4.12242 8.41073 2.12695 5.94919 2.12695C3.48766 2.12695 1.49219 4.12242 1.49219 6.58396C1.49219 9.04549 3.48766 11.041 5.94919 11.041Z"
-                stroke="url(#paint0_linear_1735_737)" stroke-width="0.869116" stroke-linecap="round"
-                stroke-linejoin="round" />
-            <path
-                d="M7.28632 8.36716L6.2104 7.29124C6.04322 7.12411 5.94927 6.89741 5.94922 6.66102V3.91016"
-                stroke="#5F1314" stroke-width="0.869116" stroke-linecap="round"
-                stroke-linejoin="round" />
-        </g>
-    </g>
-    <defs>
-        <linearGradient id="paint0_linear_1735_737" x1="10.4062" y1="6.58396" x2="1.49219"
-            y2="6.58396" gradientUnits="userSpaceOnUse">
-            <stop stop-color="#37384B" />
-            <stop offset="1" stop-color="#37384B" />
-        </linearGradient>
-        <clipPath id="clip0_1735_737">
-            <rect width="11.5196" height="11.5196" fill="white"
-                transform="translate(0.1875 0.824219)" />
-        </clipPath>
-        <clipPath id="clip1_1735_737">
-            <rect width="10.6968" height="10.6968" fill="white"
-                transform="translate(0.601562 1.23633)" />
-        </clipPath>
-    </defs>
+<svg width="22" height="22" viewBox="5.13 2.2 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="5.5" y="2.57" width="21.27" height="21.27" rx="10.63" fill="#F7FCF3" stroke="#D5EDC9" stroke-width="0.73"/>
+  <path d="M16.13 13.66V17.32" stroke="#78C469" stroke-width="0.756" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M16.13 9.08V10.45" stroke="#78C469" stroke-width="0.756" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M18.96 10.45C19.21 10.45 19.44 10.55 19.61 10.72L20.55 11.66C20.61 11.71 20.65 11.78 20.68 11.84C20.7 11.91 20.72 11.98 20.72 12.05C20.72 12.13 20.7 12.2 20.68 12.27C20.65 12.33 20.61 12.39 20.55 12.45L19.61 13.39C19.44 13.56 19.21 13.66 18.96 13.66H12.47C12.35 13.66 12.23 13.61 12.14 13.52C12.06 13.44 12.01 13.32 12.01 13.2V10.91C12.01 10.79 12.06 10.67 12.14 10.58C12.23 10.5 12.35 10.45 12.47 10.45H18.96Z" stroke="#78C469" stroke-width="0.756" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

@@ -11,12 +11,8 @@ const HomeHeroAnimatedFragment = () => {
           <InnerRotationCircle />
           <div className={styles.innerCircle}></div>
           <div className={styles.mediaObjectWrapper}>
-            {/* <div className={styles.mediaObjectShadow}>
-              <img src={happyStudent} alt="Happy Student" loading="eager" />
-            </div> */}
             <div className={styles.mediaObject}>
               <img
-                // src={happyStudent}
                 src="/images/happy-student.webp"
                 alt="Happy Student"
                 loading="eager"

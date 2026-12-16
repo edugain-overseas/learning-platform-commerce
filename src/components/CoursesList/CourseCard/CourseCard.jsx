@@ -52,7 +52,7 @@ const CourseCard = ({
   );
 
   const courseLink = `/course/${id}/` + (bought ? "tasks" : "intro");
-  const CSSCategoryTints = getBrandTints(category.brand_color || "#29ca6a");
+  const CSSCategoryTints = getBrandTints(category?.brand_color);
 
   const isDiscount = !!oldPrice && !!price;
   const discountPercent = Math.round(((oldPrice - price) / oldPrice) * 100);
@@ -81,7 +81,7 @@ const CourseCard = ({
             <span className={styles.courseName}>{courseName}</span>
             <div className={styles.categoryInfo}>
               <div />
-              <h5>{category.title}</h5>
+              <h5>{category?.title}</h5>
             </div>
           </div>
           <div className={styles.courseInfo}>

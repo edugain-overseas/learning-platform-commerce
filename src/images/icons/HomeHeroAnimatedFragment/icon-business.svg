@@ -1,29 +1,15 @@
-<svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <g clip-path="url(#clip0_1735_798)">
-        <g clip-path="url(#clip1_1735_798)">
-            <path
-                d="M11.0049 6.93355V3.42204L3.13281 1.43359V19.245L11.0049 21.3181V17.8489L6.66633 16.7489V12.9835L11.0049 14.0835V10.6566L6.66633 9.5143V5.87587L11.0049 6.93355Z"
-                fill="url(#paint0_linear_1735_798)" />
-            <path d="M18.7866 1.43359L11.0039 3.42204V6.93355L18.7866 4.98741V1.43359Z"
-                fill="#5F1314" />
-            <path
-                d="M11.0039 10.6566V14.0835L15.2531 12.9835V16.7489L11.0039 17.8489V21.3181L18.7866 19.2873V8.62585L11.0039 10.6566Z"
-                fill="#5F1314" />
-        </g>
-    </g>
-    <defs>
-        <linearGradient id="paint0_linear_1735_798" x1="11.0049" y1="11.3758" x2="3.13281"
-            y2="11.3758" gradientUnits="userSpaceOnUse">
-            <stop stop-color="#37384B" />
-            <stop offset="1" stop-color="#37384B" />
-        </linearGradient>
-        <clipPath id="clip0_1735_798">
-            <rect width="21.1673" height="21.1673" fill="white"
-                transform="translate(0.703125 0.792969)" />
-        </clipPath>
-        <clipPath id="clip1_1735_798">
-            <rect width="21.1673" height="21.1673" fill="white"
-                transform="translate(0.484375 0.792969)" />
-        </clipPath>
-    </defs>
+<svg width="48" height="48" viewBox="11.2 4.8 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="12" y="5.6" width="46.4" height="46.4" rx="23.2" fill="#FCF4F2" stroke="#F2DDD6"
+        stroke-width="1.6" />
+    <path
+        d="M29.2 38.8C28.67 38.8 28.16 38.59 27.79 38.21C27.41 37.84 27.2 37.33 27.2 36.8V20.8C27.2 20.27 27.41 19.76 27.79 19.39C28.16 19.01 28.67 18.8 29.2 18.8H37.2C37.52 18.8 37.83 18.86 38.12 18.98C38.42 19.1 38.68 19.28 38.9 19.51L42.49 23.09C42.72 23.32 42.9 23.58 43.02 23.88C43.14 24.17 43.2 24.48 43.2 24.8V36.8C43.2 37.33 42.99 37.84 42.61 38.21C42.24 38.59 41.73 38.8 41.2 38.8H29.2Z"
+        stroke="#DB8575" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+    <path
+        d="M37.2 18.8V23.8C37.2 24.07 37.31 24.32 37.49 24.51C37.68 24.69 37.94 24.8 38.2 24.8H43.2"
+        stroke="#DB8575" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+    <path
+        d="M37.2 31.3C37.2 32.68 36.08 33.8 34.7 33.8C33.32 33.8 32.2 32.68 32.2 31.3C32.2 29.92 33.32 28.8 34.7 28.8C36.08 28.8 37.2 29.92 37.2 31.3Z"
+        stroke="#DB8575" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M36.5 33.1L38.2 34.8" stroke="#DB8575" stroke-width="1.65" stroke-linecap="round"
+        stroke-linejoin="round" />
 </svg>

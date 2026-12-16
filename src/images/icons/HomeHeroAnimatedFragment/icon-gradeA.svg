@@ -1,22 +1,11 @@
-<svg width="9" height="15" viewBox="0 0 9 15" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M1.12109 13.6706L8.32087 12.8066" stroke="url(#paint0_linear_1735_743)"
-        stroke-width="0.979169" stroke-linecap="square" />
-    <path
-        d="M7.18052 2.72776V2.77383H7.2266H7.685H7.73108V2.72776V1.85022H8.60862H8.65469V1.80414V1.34574V1.29966H8.60862H7.73108V0.423828V0.37775H7.685H7.2266H7.18052V0.423828V1.29966H6.30469H6.25861V1.34574V1.80414V1.85022H6.30469H7.18052V2.72776Z"
-        fill="#5F1314" stroke="#5F1314" stroke-width="0.0921571" />
-    <path
-        d="M2.18627 11.3682H0.832031L3.87493 2.72852H5.3489L8.39179 11.3682H7.03756L4.64701 4.29784H4.58095L2.18627 11.3682ZM2.41335 7.98491H6.80635V9.08175H2.41335V7.98491Z"
-        fill="url(#paint1_linear_1735_743)" />
-    <defs>
-        <linearGradient id="paint0_linear_1735_743" x1="8.32087" y1="13.2386" x2="1.12109"
-            y2="13.2386" gradientUnits="userSpaceOnUse">
-            <stop stop-color="#37384B" />
-            <stop offset="1" stop-color="#37384B" />
-        </linearGradient>
-        <linearGradient id="paint1_linear_1735_743" x1="8.39179" y1="7.04838" x2="0.832031"
-            y2="7.04838" gradientUnits="userSpaceOnUse">
-            <stop stop-color="#37384B" />
-            <stop offset="1" stop-color="#37384B" />
-        </linearGradient>
-    </defs>
+<svg width="28" height="28" viewBox="6.53 2.8 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="7" y="3.27" width="27.07" height="27.07" rx="13.53" fill="#F2FAFC" stroke="#D0E9F1" stroke-width="0.93"/>
+  <g stroke="#60AFBF" stroke-width="0.9625" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M15.87 17.97H25.2C25.84 17.97 26.37 18.49 26.37 19.13V21.47C26.37 22.11 25.84 22.63 25.2 22.63H15.87C15.22 22.63 14.7 22.11 14.7 21.47V19.13C14.7 18.49 15.22 17.97 15.87 17.97Z"/>
+    <path d="M17.04 20.3H17.03"/>
+    <path d="M19.37 20.3H19.37"/>
+    <path d="M22.28 15.63V17.97"/>
+    <path d="M23.94 13.98C23.72 13.77 23.47 13.59 23.18 13.48C22.9 13.36 22.6 13.3 22.29 13.3C21.98 13.3 21.68 13.36 21.4 13.48C21.11 13.59 20.85 13.77 20.64 13.98"/>
+    <path d="M25.58 12.33C24.71 11.46 23.52 10.97 22.29 10.97C21.05 10.97 19.86 11.46 18.99 12.33"/>
+  </g>
 </svg>

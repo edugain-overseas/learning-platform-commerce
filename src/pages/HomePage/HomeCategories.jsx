@@ -1,45 +1,14 @@
 import { useMemo } from "react";
-import { Link } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { getAllCategories } from "../../redux/category/selectors";
 import { getAllCourses } from "../../redux/course/selectors";
-import { serverName } from "../../http/server";
 import HomeSlider from "./shared/HomeSlider";
 import SliderSectionHeader from "./shared/SliderSectionHeader";
+import CategoryCardItem from "../../components/CategoryCardItem/CategoryCardItem";
 import styles from "./HomePage.module.scss";
-import CategoryIcon from "../../components/CategoriesList/CategoriesItem/CategoryIcon";
 
 export const renderCategoryItem = (category) => {
-  const categoryMainIconPath = category.icons.find(
-    (icon) => icon.is_main,
-  )?.path;
-
-  const iconURL = `${serverName}/${categoryMainIconPath}`;
-
-  return (
-    <Link to={`/courses/all`} state={{ categoryId: category.id }}>
-      <div className={styles.categoryCardContainer}>
-        <div
-          className={styles.categoryCard}
-          style={{ "--bg": categoryMainIconPath && `url(${iconURL})` }}
-        >
-          <div className={styles.categoryIcon}>
-            <CategoryIcon color="#29ca6a"/>
-          </div>
-
-          <div className={styles.categoryInfo}>
-            <h4 className={styles.categoryTitle}>
-              <span>{category.title}</span>
-            </h4>
-            <p className={styles.certificateInfo}>
-              {category.coursesCount}{" "}
-              {category.coursesCount > 1 ? "Courses" : "Course"}
-            </p>
-          </div>
-        </div>
-      </div>
-    </Link>
-  );
+  return <CategoryCardItem category={category} />;
 };
 
 const HomeCategories = () => {

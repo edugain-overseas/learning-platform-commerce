@@ -5,10 +5,7 @@ import { getAllCourses } from "../../../redux/course/selectors";
 import { getUserCourses, getUserType } from "../../../redux/user/selectors";
 import { useListMode } from "../../../context/ListModeContext";
 import { useFilteredCoursesData } from "../../../hooks/useFiltredCoursesData";
-import { ReactComponent as BMIcon } from "../../../images/icons/bm.svg";
-import { ReactComponent as ChevronIcon } from "../../../images/icons/arrowDown.svg";
 import { ReactComponent as EditIcon } from "../../../images/icons/edit.svg";
-import { serverName } from "../../../http/server";
 import useLocalStorage from "../../../hooks/useLocalStorage";
 import CoursesList from "../../CoursesList/CoursesList";
 import ProgressBar from "../../shared/ProgressBar/ProgressBar";
@@ -18,14 +15,15 @@ import InsetBtn from "../../shared/InsetBtn/InsetBtn";
 import CategoryBuyAllBtn from "./CategoryBuyAllBtn";
 import CategoryCertificateBtn from "./CategoryCertificateBtn";
 import AntSegment from "../../AntComponents/AntSegment";
+import CategoryIcon from "./CategoryIcon";
 import styles from "./CategoriesItem.module.scss";
 
 const designTokens = {
-  itemActiveBg: "rgba(208, 0, 0, 1)",
-  itemColor: "#7e8ca8",
+  itemActiveBg: "transparent",
+  itemColor: "#5e5e5e",
   itemHoverBg: "transparent",
-  itemHoverColor: "#7e8ca8",
-  itemSelectedBg: "rgba(208, 0, 0, 9)",
+  itemHoverColor: "#5e5e5e",
+  itemSelectedBg: "#5f1314",
   itemSelectedColor: "#fff",
 };
 const coursesFilterOptions = ["all", "short", "long"];
@@ -128,8 +126,6 @@ const CategoriesItem = ({
     // eslint-disable-next-line
   }, [defaultDropdownOpen]);
 
-  const iconPath = category.icons?.find((icon) => icon.is_main)?.path;
-
   return (
     <li className={styles.itemWrapper} id="wrapper">
       <div
@@ -141,34 +137,15 @@ const CategoriesItem = ({
         }}
       >
         <div className={styles.panelStartWrapper}>
-          <button
-            className={`${styles.dropdownBtn} ${
-              dropDownOpen ? styles.open : ""
-            }`}
-            onClick={handleToggleDropDown}
-          >
-            <span>
-              <ChevronIcon />
-            </span>
-          </button>
-          <div
-            to={null}
-            className={styles.titleWrapper}
-            onClick={handleToggleDropDown}
-          >
-            {iconPath ? (
-              <div
-                className={styles.icon}
-                style={{
-                  backgroundImage: `url(${serverName}/${iconPath})`,
-                  backgroundSize: "contain",
-                  backgroundRepeat: "no-repeat",
-                  backgroundPosition: "center center",
-                }}
-              />
-            ) : (
-              <BMIcon className={styles.icon} />
-            )}
+          <div className={styles.titleWrapper} onClick={handleToggleDropDown}>
+            <CategoryIcon
+              icon={category.brand_icon}
+              color={category.brand_color}
+              size="32rem"
+              borderWidth="1.4rem"
+              borderRadius="8rem"
+              iconSize="20rem"
+            />
             <div className={styles.nameWrapper}>
               <h3>{category.title}</h3>
               <p

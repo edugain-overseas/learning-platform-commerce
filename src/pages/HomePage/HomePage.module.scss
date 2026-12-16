@@ -36,19 +36,6 @@
     background-repeat: no-repeat;
     background-size: contain;
   }
-
-  &::after {
-    content: "";
-    width: 78rem;
-    height: 78rem;
-    position: absolute;
-    top: 182rem;
-    left: 633rem;
-    z-index: -1;
-    background-image: url("../../images/icons/hero_pointer.svg");
-    background-repeat: no-repeat;
-    background-size: contain;
-  }
 }
 // left side
 
@@ -62,16 +49,18 @@
   }
 
   .primaryText {
-    font-family: Roboto;
-    font-size: 79rem;
+    font-family: "Noto Serif";
+    font-size: 72rem;
     font-weight: 700;
-    line-height: 1.14; /* 108.375% */
+    line-height: 1.22;
   }
 
   .secondaryText {
+    display: block;
+    margin-top: -2rem;
+    font-family: "Noto Serif";
     max-width: 497rem;
-    font-family: Roboto;
-    font-size: 63rem;
+    font-size: 64rem;
     font-weight: 700;
     line-height: 1.06; /* 108.375% */
   }
@@ -83,6 +72,7 @@
 }
 
 .heroText {
+  font-family: "Noto Serif";
   font-size: 16rem;
   font-weight: 500;
   max-width: 547rem;

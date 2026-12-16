@@ -1,34 +1,30 @@
-import React from "react";
 import { Link } from "react-router-dom";
-import { ReactComponent as CategoryIcon } from "../../images/icons/bm.svg";
 import styles from "./CategoryCardItem.module.scss";
-import InfoBtn from "../shared/InfoBtn/InfoBtn";
+import CategoryIcon from "../CategoriesList/CategoriesItem/CategoryIcon";
 
 const CategoryCardItem = ({ category }) => {
   return (
-    <div className={styles.categoryItemContainer}>
-      <Link
-        to={`/courses/all`}
-        state={{ categoryId: category.id }}
-        className={styles.categoryItemContainer}
-      >
+    <Link to={`/courses/all`} state={{ categoryId: category.id }}>
+      <div className={styles.categoryCardContainer}>
         <div className={styles.categoryCard}>
-          <CategoryIcon className={styles.categoryIcon} />
+          <div className={styles.categoryIcon}>
+            <CategoryIcon
+              icon={category.brand_icon}
+              color={category.brand_color}
+            />
+          </div>
           <div className={styles.categoryInfo}>
             <h4 className={styles.categoryTitle}>
               <span>{category.title}</span>
             </h4>
-            <p
-              className={styles.certificateInfo}
-              dangerouslySetInnerHTML={{ __html: category.certificate_info }}
-            ></p>
+            <p className={styles.certificateInfo}>
+              {category.coursesCount}{" "}
+              {category.coursesCount > 1 ? "Courses" : "Course"}
+            </p>
           </div>
         </div>
-      </Link>
-      <div className={styles.infoBtnWrapper}>
-        <InfoBtn infoContent={category.description} orientation="left" />
       </div>
-    </div>
+    </Link>
   );
 };
 
