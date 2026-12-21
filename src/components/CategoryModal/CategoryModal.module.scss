@@ -41,6 +41,13 @@
     }
   }
 
+  .categoryBrandIcon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4rem;
+  }
+
   & .submitBtn {
     margin-top: auto;
     --color: var(--content-datail-secondary);
@@ -69,7 +76,6 @@
 
 .iconOuter {
   background-color: var(--brand-lightest);
-  
 }
 
 .categoryIconPickerContainer {

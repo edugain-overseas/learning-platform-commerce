@@ -1,15 +1,15 @@
 .courseCard {
   width: calc(100% / 4 - 16rem * 3 / 4);
   flex-shrink: 0;
-  aspect-ratio: 1;
+  // aspect-ratio: 1;
   margin-bottom: 16rem;
   position: relative;
 }
 
 .courseLink {
   display: block;
-  height: 100%;
-  padding: 8rem;
+  // height: 100%;
+  padding: 32rem 16rem; 
   border-radius: 5rem;
   background-color: var(--bg-rgba-default);
   box-shadow: var(--drop-shadow-button-main);

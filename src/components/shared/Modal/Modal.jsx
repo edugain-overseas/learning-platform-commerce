@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import ReactDOM from "react-dom";
 import { ReactComponent as CrossIcon } from "../../../images/icons/cross.svg";
 import InsetBtn from "../InsetBtn/InsetBtn";
@@ -9,6 +9,7 @@ const Modal = ({
   width = "610rem",
   height = "auto",
   contentWrapperStyles = {},
+  overlayStyles = {},
   isOpen = false,
   closeModal = () => {},
 }) => {
@@ -38,6 +39,7 @@ const Modal = ({
     <div
       className={`${styles.overlay} ${isOpen ? styles.open : ""}`}
       onClick={handleBackdropClick}
+      style={overlayStyles}
     >
       <div
         className={styles.contentWrapper}
@@ -49,7 +51,7 @@ const Modal = ({
         </div>
       </div>
     </div>,
-    document.body
+    document.body,
   );
 };
 

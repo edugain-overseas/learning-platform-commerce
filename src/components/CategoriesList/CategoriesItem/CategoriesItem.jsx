@@ -1,19 +1,17 @@
-import { useState, useRef, useEffect } from "react";
+import { memo, useCallback, useEffect, useMemo, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { getAllCourses } from "../../../redux/course/selectors";
 import { getUserCourses, getUserType } from "../../../redux/user/selectors";
 import { useListMode } from "../../../context/ListModeContext";
 import { useFilteredCoursesData } from "../../../hooks/useFiltredCoursesData";
-import { ReactComponent as EditIcon } from "../../../images/icons/edit.svg";
 import useLocalStorage from "../../../hooks/useLocalStorage";
 import CoursesList from "../../CoursesList/CoursesList";
 import ProgressBar from "../../shared/ProgressBar/ProgressBar";
 import InfoBtn from "../../shared/InfoBtn/InfoBtn";
-import CategoryModal from "../../CategoryModal/CategoryModal";
-import InsetBtn from "../../shared/InsetBtn/InsetBtn";
 import CategoryBuyAllBtn from "./CategoryBuyAllBtn";
 import CategoryCertificateBtn from "./CategoryCertificateBtn";
+import EditCategoryButton from "./EditCategoryButton";
 import AntSegment from "../../AntComponents/AntSegment";
 import CategoryIcon from "./CategoryIcon";
 import styles from "./CategoriesItem.module.scss";
@@ -31,103 +29,81 @@ const coursesFilterOptions = ["all", "short", "long"];
 const CategoriesItem = ({
   category,
   defaultDropdownOpen = true,
-  lastOpenCategoryId,
+  isLastOpen = false,
   setLastOpenCategoryId,
 }) => {
-  const dropdownRef = useRef();
   const [dropDownOpen, setDropDownOpen] = useState(defaultDropdownOpen);
-  const [isEditCategoryModalOpen, setIsEditCatgoryModalOpen] = useState(false);
+  const [wasOpened, setWasOpened] = useState(defaultDropdownOpen);
+
   const [coursesFilter, setCoursesFilter] = useLocalStorage(
     `admin-preference__category-courses-filter-${category.id}`,
     coursesFilterOptions[0],
   );
 
   const { pathname } = useLocation();
-
   const isProgressHidden = pathname.includes("courses");
-
-  const openEditCategoryModal = () => setIsEditCatgoryModalOpen(true);
 
   const allCourses = useSelector(getAllCourses);
   const { courses } = useFilteredCoursesData();
-
   const userCourses = useSelector(getUserCourses);
   const isModer = useSelector(getUserType) === "moder";
-
   const { selectedListModeIndex } = useListMode();
 
-  const categoryCourses = allCourses.filter(
-    (course) => course.category_id === category.id,
+  const categoryCourses = useMemo(
+    () => allCourses.filter((c) => c.category_id === category.id),
+    [allCourses, category.id],
   );
 
-  const coursesToDisplay = courses.filter(
-    (course) => course.category_id === category.id,
+  const filtredCoursesToDisplay = useMemo(
+    () =>
+      courses.filter((course) => {
+        if (course.category_id !== category.id) return false;
+        if (coursesFilter === coursesFilterOptions[0]) return true;
+        return course.type === coursesFilter;
+      }),
+    [courses, category.id, coursesFilter],
   );
 
-  const filtredCoursesToDisplay = coursesToDisplay.filter((course) => {
-    if (coursesFilter === coursesFilterOptions[0]) return true;
-    return course.type === coursesFilter;
-  });
-
-  const userCoursesInCategory = categoryCourses.filter(({ id }) =>
-    userCourses?.find(({ course_id }) => course_id === id),
+  const userCoursesInCategory = useMemo(
+    () =>
+      categoryCourses.filter(({ id }) =>
+        userCourses?.find(({ course_id }) => course_id === id),
+      ),
+    [categoryCourses, userCourses],
   );
 
   const progress =
-    userCoursesInCategory.reduce((sum, { progress }) => sum + progress, 0) /
-    categoryCourses.length;
+    categoryCourses.length === 0
+      ? 0
+      : userCoursesInCategory.reduce((sum, { progress }) => sum + progress, 0) /
+        categoryCourses.length;
 
-  const studentBuyAllCourses = categoryCourses.every((course) => course.bought);
-
+  const studentBuyAllCourses = categoryCourses.every((c) => c.bought);
   const studentBtn = studentBuyAllCourses ? (
     <CategoryCertificateBtn categoryId={category.id} />
   ) : (
     <CategoryBuyAllBtn categoryId={category.id} disabled={!dropDownOpen} />
   );
 
-  const handleToggleDropDown = () => {
-    const dropdown = dropdownRef.current;
-    if (dropdown) {
-      dropdown.style.maxHeight = dropDownOpen
-        ? "0px"
-        : `${dropdown.scrollHeight}px`;
-    }
-
+  const handleToggleDropDown = useCallback(() => {
     if (!dropDownOpen) {
+      setWasOpened(true);
       setLastOpenCategoryId?.(category.id);
-    } else if (lastOpenCategoryId === category.id) {
+    } else if (isLastOpen) {
       setLastOpenCategoryId?.(null);
     }
-
     setDropDownOpen((prev) => !prev);
-  };
+  }, [dropDownOpen, isLastOpen, category.id, setLastOpenCategoryId]);
 
   useEffect(() => {
-    const dropdown = dropdownRef.current;
-
-    if (dropdown) {
-      dropdown.style.maxHeight = dropDownOpen
-        ? dropdown.scrollHeight + "px"
-        : 0 + "px";
+    if (defaultDropdownOpen) {
+      setDropDownOpen(true);
+      setWasOpened(true);
     }
-    // eslint-disable-next-line
-  }, [selectedListModeIndex]);
-
-  useEffect(() => {
-    if (defaultDropdownOpen && dropdownRef?.current) {
-      const dropdown = dropdownRef.current;
-      if (dropdown) {
-        if (defaultDropdownOpen) {
-          dropdown.style.maxHeight = `${dropdown.scrollHeight}px`;
-          setDropDownOpen(true);
-        }
-      }
-    }
-    // eslint-disable-next-line
   }, [defaultDropdownOpen]);
 
   return (
-    <li className={styles.itemWrapper} id="wrapper">
+    <li className={styles.itemWrapper}>
       <div
         className={styles.categoryPanel}
         id={`category-panel-${category.id}`}
@@ -148,13 +124,16 @@ const CategoriesItem = ({
             />
             <div className={styles.nameWrapper}>
               <h3>{category.title}</h3>
-              <p
-                dangerouslySetInnerHTML={{ __html: category.certificate_info }}
-              ></p>
             </div>
           </div>
         </div>
-        <div className={styles.tools}>
+        <div
+          className={styles.tools}
+          onClick={(e) => {
+            if (e.currentTarget !== e.target) return;
+            handleToggleDropDown();
+          }}
+        >
           {!isModer ? (
             <>
               <p>
@@ -180,12 +159,7 @@ const CategoriesItem = ({
                 designTokens={designTokens}
                 className={styles.segment}
               />
-              <InsetBtn icon={<EditIcon />} onClick={openEditCategoryModal} />
-              <CategoryModal
-                isOpenModal={isEditCategoryModalOpen}
-                setIsOpenModal={setIsEditCatgoryModalOpen}
-                categoryDefaultData={category}
-              />
+              <EditCategoryButton category={category} />
             </>
           )}
           <div className={styles.infoWrapper}>
@@ -195,23 +169,22 @@ const CategoriesItem = ({
           {!isModer && studentBtn}
         </div>
       </div>
-      <div
-        className={`${styles.dropdown} ${dropDownOpen ? styles.open : ""}`}
-        id="dropdown"
-        ref={dropdownRef}
-      >
+
+      <div className={`${styles.dropdown} ${dropDownOpen ? styles.open : ""}`}>
         <div
           className={styles.dropDownContent}
           style={{ paddingTop: selectedListModeIndex === 0 ? "16rem" : "8rem" }}
         >
-          <CoursesList
-            courses={filtredCoursesToDisplay}
-            categoryId={category.id}
-          />
+          {wasOpened && (
+            <CoursesList
+              courses={filtredCoursesToDisplay}
+              categoryId={category.id}
+            />
+          )}
         </div>
       </div>
     </li>
   );
 };
 
-export default CategoriesItem;
+export default memo(CategoriesItem);

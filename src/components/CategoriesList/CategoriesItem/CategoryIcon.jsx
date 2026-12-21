@@ -27,7 +27,7 @@ const CategoryIcon = ({
 
   const innerStyle = useMemo(() => {
     const mask = icon
-      ? `url("${serverName}${encodeURI(icon)}") center / contain no-repeat`
+      ? `url("${serverName}${icon}") center / contain no-repeat`
       : "none";
     return {
       width: iconSize,

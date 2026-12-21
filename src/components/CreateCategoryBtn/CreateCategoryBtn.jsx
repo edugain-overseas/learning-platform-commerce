@@ -1,23 +1,15 @@
-import React, { useState } from "react";
 import { ReactComponent as PlusIcon } from "../../images/icons/plus.svg";
+import { useCategoryModal } from "../../context/CategoryModalContext";
 import styles from "./CreateCategoryBtn.module.scss";
-import CategoryModal from "../CategoryModal/CategoryModal";
 
 const CreateCategoryBtn = () => {
-  const [isOpenModal, setIsOpenModal] = useState(false);
+  const { openCreate } = useCategoryModal();
   return (
     <>
-      <button
-        className={styles.createCategoryBtn}
-        onClick={() => setIsOpenModal(true)}
-      >
+      <button className={styles.createCategoryBtn} onClick={openCreate}>
         <PlusIcon />
         <span>Create new category</span>
       </button>
-      <CategoryModal
-        isOpenModal={isOpenModal}
-        setIsOpenModal={setIsOpenModal}
-      />
     </>
   );
 };

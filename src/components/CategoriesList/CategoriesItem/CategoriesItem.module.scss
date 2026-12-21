@@ -233,17 +233,25 @@
 }
 
 .dropdown {
-  overflow: hidden;
-  transition: max-height var(--transition-time-min) ease;
-  
-  contain: paint;
-  transform: translateZ(0);
-  will-change: max-height;
-  backface-visibility: hidden;
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--transition-time-min) ease;
+
+  &.open {
+    grid-template-rows: 1fr;
+  }
 }
 
 .dropDownContent {
   padding-inline: 12rem;
+
+  min-height: 0;
+  overflow: hidden;
+}
+
+.dropdown:not(.open) .dropDownContent {
+  visibility: hidden;
+  transition: visibility 0s linear var(--custom-tr-time-max);
 }
 
 .segment {
