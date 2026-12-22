@@ -48,6 +48,7 @@ const CategoriesItem = ({
   const userCourses = useSelector(getUserCourses);
   const isModer = useSelector(getUserType) === "moder";
   const { selectedListModeIndex } = useListMode();
+  console.log(selectedListModeIndex);
 
   const categoryCourses = useMemo(
     () => allCourses.filter((c) => c.category_id === category.id),
@@ -171,16 +172,19 @@ const CategoriesItem = ({
       </div>
 
       <div className={`${styles.dropdown} ${dropDownOpen ? styles.open : ""}`}>
-        <div
-          className={styles.dropDownContent}
-          style={{ paddingTop: selectedListModeIndex === 0 ? "16rem" : "8rem" }}
-        >
-          {wasOpened && (
-            <CoursesList
-              courses={filtredCoursesToDisplay}
-              categoryId={category.id}
-            />
-          )}
+        <div className={styles.dropDownContent}>
+          <div
+            style={{
+              paddingTop: selectedListModeIndex === 1 ? "8rem" : "16rem",
+            }}
+          >
+            {wasOpened && (
+              <CoursesList
+                courses={filtredCoursesToDisplay}
+                categoryId={category.id}
+              />
+            )}
+          </div>
         </div>
       </div>
     </li>

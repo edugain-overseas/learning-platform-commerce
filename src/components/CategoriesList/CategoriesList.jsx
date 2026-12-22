@@ -4,6 +4,7 @@ import { useFilteredCoursesData } from "../../hooks/useFiltredCoursesData";
 import useLocalStorage from "../../hooks/useLocalStorage";
 import CategoriesItem from "./CategoriesItem/CategoriesItem";
 import styles from "./CategoriesList.module.scss";
+import { useScrollIntoViewTargetCategory } from "../../hooks/useScrollIntoViewTargetCategory";
 
 const CategoriesList = () => {
   const { state } = useLocation();
@@ -12,20 +13,17 @@ const CategoriesList = () => {
     null,
   );
 
+  const targetCategoryId = state?.categoryId || lastOpenCategoryId;
+
   useEffect(() => {
     if (state?.categoryId) {
-      const targetElement = document.getElementById(
-        `category-panel-${state.categoryId}`,
-      );
       setLastOpenCategoryId(state.categoryId);
-      if (targetElement) {
-        targetElement.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
     }
     // eslint-disable-next-line
   }, [state?.categoryId]);
 
   const { categories } = useFilteredCoursesData();
+  useScrollIntoViewTargetCategory(targetCategoryId, categories.length > 0);
 
   return (
     <ul className={styles.categoryList}>
@@ -38,7 +36,7 @@ const CategoriesList = () => {
               ? lastOpenCategoryId === category.id
               : index === 0
           }
-          lastOpenCategoryId={lastOpenCategoryId}
+          isLastOpen={lastOpenCategoryId === category.id}
           setLastOpenCategoryId={setLastOpenCategoryId}
         />
       ))}

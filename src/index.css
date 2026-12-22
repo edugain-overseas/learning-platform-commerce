@@ -77,7 +77,7 @@
 
 body {
   margin: 0;
-  font-family: "Noto Serif", serif;
+  font-family: "Noto Serif Variable", Georgia, "Times New Roman", serif;
   font-size: 16rem;
   font-weight: 400;
   font-style: normal;
@@ -86,7 +86,7 @@ body {
 }
 
 body * {
-  font-family: "Noto Serif", serif;
+  font-family: "Noto Serif Variable", Georgia, "Times New Roman", serif;
 }
 
 li {

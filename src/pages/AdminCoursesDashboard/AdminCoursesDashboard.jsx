@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import { useSelector } from "react-redux";
 import { getAllCategories } from "../../redux/category/selectors";
 import { CategoryIconsProvider } from "../../context/CategoryIconsContext";
@@ -6,6 +7,7 @@ import CategoriesItem from "../../components/CategoriesList/CategoriesItem/Categ
 import CreateCategoryBtn from "../../components/CreateCategoryBtn/CreateCategoryBtn";
 import useLocalStorage from "../../hooks/useLocalStorage";
 import styles from "./AdminCoursesDashboard.module.scss";
+import { useScrollIntoViewTargetCategory } from "../../hooks/useScrollIntoViewTargetCategory";
 
 const AdminCoursesDashboard = () => {
   const categories = useSelector(getAllCategories);
@@ -14,12 +16,18 @@ const AdminCoursesDashboard = () => {
     null,
   );
 
+  useScrollIntoViewTargetCategory(lastOpenCategoryId, categories.length > 0);
+
+  const sortedCategories = useMemo(() => {
+    return [...categories].sort((a, b) => a.title.localeCompare(b.title));
+  }, [categories]);
+
   return (
     <CategoryIconsProvider>
       <CategoryModalProvider>
         <div className={styles.wrapper}>
           <ul className={styles.categoryList}>
-            {categories.map((category, index) => (
+            {sortedCategories.map((category, index) => (
               <CategoriesItem
                 key={category.id}
                 category={category}
@@ -28,7 +36,7 @@ const AdminCoursesDashboard = () => {
                     ? lastOpenCategoryId === category.id
                     : index === 0
                 }
-                lastOpenCategoryId={lastOpenCategoryId}
+                isLastOpen={lastOpenCategoryId === category.id}
                 setLastOpenCategoryId={setLastOpenCategoryId}
               />
             ))}
