@@ -4,8 +4,8 @@ import { ReactComponent as NavTriangleIcon } from "../../../images/icons/navTria
 import { navLinkActiveHandler } from "../../../utils/navLinkActiveHandler";
 import { useSelector } from "react-redux";
 import { getAccessToken } from "../../../redux/user/selectors";
-import styles from "./NavBar.module.scss";
 import { platformLinks } from "../../../costants/nav";
+import styles from "./NavBar.module.scss";
 
 const NavBar = ({ navItems }) => {
   const isUserLoggedIn = useSelector(getAccessToken);
@@ -15,7 +15,7 @@ const NavBar = ({ navItems }) => {
       <ul className={styles.navItems}>
         {navItems.map(({ label, link, icon, external }) => {
           if (link === "/education" && !isUserLoggedIn) return null;
-          if (link === "/settings" && !isUserLoggedIn) return null;
+          // if (link === "/settings" && !isUserLoggedIn) return null;
           return (
             <li key={label} title={`${label} page`} className={styles.navItem}>
               <NavLink

@@ -53,20 +53,34 @@ const SettingsPage = () => {
       {contextHolder}
 
       <div className={styles.userCard}>
-        <UserInfo />
-        <p>Email: {user.email}</p>
-        {user.name && <p>First Name: {user.name}</p>}
-        {user.surname && <p>Last Name: {user.surname}</p>}
-        {user.phone && <p>Phone number: {user.phone}</p>}
-        {user.country && <p>Country: {user.country}</p>}
-        {user.registeredAt && (
-          <p>
-            Created:{" "}
-            {moment
-              .utc(user.registeredAt)
-              .local()
-              .format("DD.MM.YYYY [at] HH:mm")}
-          </p>
+        {isUser ? (
+          <>
+            <UserInfo />
+            <p>Email: {user.email}</p>
+            {user.name && <p>First Name: {user.name}</p>}
+            {user.surname && <p>Last Name: {user.surname}</p>}
+            {user.phone && <p>Phone number: {user.phone}</p>}
+            {user.country && <p>Country: {user.country}</p>}
+            {user.registeredAt && (
+              <p>
+                Created:{" "}
+                {moment
+                  .utc(user.registeredAt)
+                  .local()
+                  .format("DD.MM.YYYY [at] HH:mm")}
+              </p>
+            )}
+          </>
+        ) : (
+          <div className={styles.deletingInstruction}>
+            <h5>Instructions for deleting an account</h5>
+            <ul>
+              <li>1. Log in to your account.</li>
+              <li>2. Open Profile Settings.</li>
+              <li>3. Select Delete Account.</li>
+              <li>4. Confirm account deletion. </li>
+            </ul>
+          </div>
         )}
       </div>
 
@@ -76,6 +90,7 @@ const SettingsPage = () => {
         hoverVariant="darkBlue"
         wrapperStyles={{ width: "200rem", marginInline: "auto" }}
         onClick={() => setIsOpen(true)}
+        disabled={!isUser}
       />
       <Modal isOpen={isOpen} closeModal={() => setIsOpen(false)}>
         <h3 style={{ fontSize: "20rem", marginBottom: "20rem" }}>
@@ -91,6 +106,7 @@ const SettingsPage = () => {
             variant="lightGrey"
             hoverVariant="darkBlue"
             onClick={() => setIsOpen(false)}
+            wrapperStyles={{ width: "200rem" }}
           />
           <CommonButton
             text="Delete Account"
@@ -98,6 +114,7 @@ const SettingsPage = () => {
             hoverVariant="darkBlue"
             onClick={handleDelete}
             disabled={isDeleteLoading}
+            wrapperStyles={{ width: "200rem" }}
           />
         </div>
       </Modal>

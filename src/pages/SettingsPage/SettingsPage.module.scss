@@ -1,6 +1,6 @@
 .pageContainer {
   display: flex;
-//   align-items: center;
+  //   align-items: center;
   flex-direction: column;
   gap: 32rem;
   height: 100%;
@@ -22,5 +22,20 @@
   p {
     margin-top: 12rem;
     text-align: center;
+  }
+}
+
+.deletingInstruction {
+  h5 {
+    font-size: 24rem;
+    font-weight: 600;
+    margin-bottom: 12rem;
+  }
+
+  ul {
+    font-size: 16rem;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
   }
 }
